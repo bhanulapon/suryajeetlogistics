@@ -4,17 +4,18 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-brand-red: #E31E24;
-  --color-brand-red-dark: #C4161C;
-  --color-brand-charcoal: #111111;
-  --color-brand-surface: #F7F7F7;
+  --color-brand-accent: #C2410C;
+  --color-brand-accent-dark: #9A3412;
+  --color-brand-charcoal: #1C1917;
+  --color-brand-canvas: #FFF7ED;
+  --color-brand-surface: #FFEDD5;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    color: #111111;
-    background-color: #FFFFFF;
+    color: #1C1917;
+    background-color: #FFF7ED;
   }
 
   h1, h2, h3, h4, h5, h6 {

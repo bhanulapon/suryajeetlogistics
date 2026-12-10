@@ -361,13 +361,13 @@ export default function AuthModals({
       <div
         className={`w-full ${
           isAdminPortal && currentAdmin ? 'max-w-3xl' : 'max-w-md'
-        } max-h-[90vh] overflow-y-auto bg-white text-[#111111] rounded-xl shadow-2xl border border-neutral-200`}
+        } max-h-[90vh] overflow-y-auto bg-white text-[#1C1917] rounded-xl shadow-2xl border border-orange-200`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Charcoal Header */}
-        <div className="bg-[#111111] text-white px-6 py-5 flex items-start justify-between gap-4">
+        {/* Warm Charcoal Header */}
+        <div className="bg-[#1C1917] text-white px-6 py-5 flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs text-[#F5A3A6] font-medium">
+            <div className="flex items-center gap-2 text-xs text-[#FDBA74] font-medium">
               {isAdminPortal ? (
                 <Shield className="w-3.5 h-3.5" />
               ) : (
@@ -392,7 +392,7 @@ export default function AuthModals({
             type="button"
             onClick={onClose}
             aria-label="Close authentication modal"
-            className="w-9 h-9 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-md inline-flex items-center justify-center text-stone-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -404,35 +404,35 @@ export default function AuthModals({
           {!isAdminPortal && currentUser && (
             <div className="space-y-5">
               {successNote && (
-                <div className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md flex items-center gap-2 text-xs text-[#111111]">
-                  <Check className="w-4 h-4 text-[#E31E24] shrink-0" />
+                <div className="p-3 bg-[#FFF7ED] border border-orange-200 rounded-md flex items-center gap-2 text-xs text-[#1C1917]">
+                  <Check className="w-4 h-4 text-[#C2410C] shrink-0" />
                   <span>{successNote}</span>
                 </div>
               )}
 
-              <div className="p-4 bg-[#F7F7F7] border border-neutral-200 rounded-lg space-y-2 text-sm">
+              <div className="p-4 bg-[#FFF7ED] border border-orange-200 rounded-lg space-y-2 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-500 text-xs">Signed in as</span>
-                  <span className="font-mono text-xs uppercase text-[#E31E24] font-semibold">
+                  <span className="text-stone-500 text-xs">Signed in as</span>
+                  <span className="font-mono text-xs uppercase text-[#C2410C] font-semibold">
                     {currentUser.role}
                   </span>
                 </div>
-                <div className="font-display text-lg font-bold text-[#111111]">
+                <div className="font-display text-lg font-bold text-[#1C1917]">
                   {currentUser.name}
                 </div>
-                <div className="text-xs text-neutral-600">{currentUser.email}</div>
+                <div className="text-xs text-stone-600">{currentUser.email}</div>
               </div>
 
-              <p className="text-xs text-neutral-600 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed">
                 Your session is authenticated with a signed HTTP-only cookie. You can track
                 shipments, calculate parcel rates, and schedule pickups directly from the homepage.
               </p>
 
-              <div className="flex items-center justify-end gap-3 pt-2 border-t border-neutral-200">
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-orange-200">
                 <button
                   type="button"
                   onClick={handleUserLogout}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#111111] bg-white border border-neutral-300 hover:border-[#111111] rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#1C1917] bg-white border border-orange-200 hover:border-[#1C1917] rounded-md transition-colors cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -440,7 +440,7 @@ export default function AuthModals({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 text-xs font-semibold text-white bg-[#111111] hover:bg-neutral-800 rounded-md transition-colors cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-semibold text-white bg-[#1C1917] hover:bg-[#292524] rounded-md transition-colors cursor-pointer"
                 >
                   Continue
                 </button>
@@ -450,7 +450,7 @@ export default function AuthModals({
 
           {!isAdminPortal && !currentUser && (
             <div className="space-y-5">
-              <div className="grid grid-cols-2 border border-neutral-200 rounded-lg p-1 bg-[#F7F7F7]">
+              <div className="grid grid-cols-2 border border-orange-200 rounded-lg p-1 bg-[#FFF7ED]">
                 <button
                   type="button"
                   onClick={() => {
@@ -459,8 +459,8 @@ export default function AuthModals({
                   }}
                   className={`py-2 text-xs font-display font-bold rounded-md transition-colors cursor-pointer ${
                     tab === 'login'
-                      ? 'bg-white text-[#111111] shadow-sm'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   User Login
@@ -473,8 +473,8 @@ export default function AuthModals({
                   }}
                   className={`py-2 text-xs font-display font-bold rounded-md transition-colors cursor-pointer ${
                     tab === 'signup'
-                      ? 'bg-white text-[#111111] shadow-sm'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   Create Account
@@ -484,7 +484,7 @@ export default function AuthModals({
               <form onSubmit={handleUserSubmit} className="space-y-4" noValidate>
                 {tab === 'signup' && (
                   <div>
-                    <label className="block text-xs font-semibold text-[#111111] mb-1">
+                    <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                       Full Name
                     </label>
                     <input
@@ -492,45 +492,45 @@ export default function AuthModals({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Rohan Verma"
-                      className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                     Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={tab === 'signup' ? 'Minimum 8 characters' : 'Enter your password'}
-                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p className="flex items-start gap-2 text-xs font-medium text-[#E31E24]">
+                  <p className="flex items-start gap-2 text-xs font-medium text-[#C2410C]">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </p>
@@ -539,7 +539,7 @@ export default function AuthModals({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full h-11 bg-[#E31E24] hover:bg-[#C4161C] disabled:opacity-60 text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
+                  className="w-full h-11 bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
                 >
                   {submitting
                     ? 'Please wait...'
@@ -550,16 +550,16 @@ export default function AuthModals({
               </form>
 
               <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-neutral-200" />
-                <span className="px-3 text-[11px] font-medium text-neutral-400">or</span>
-                <div className="flex-grow border-t border-neutral-200" />
+                <div className="flex-grow border-t border-orange-200" />
+                <span className="px-3 text-[11px] font-medium text-stone-400">or</span>
+                <div className="flex-grow border-t border-orange-200" />
               </div>
 
               <button
                 type="button"
                 disabled={submitting}
                 onClick={handleGoogleUserSignIn}
-                className="w-full h-11 bg-white hover:bg-neutral-50 disabled:opacity-60 text-[#111111] border border-neutral-300 font-display font-bold text-sm rounded-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                className="w-full h-11 bg-white hover:bg-[#FFF7ED] disabled:opacity-60 text-[#1C1917] border border-orange-200 font-display font-bold text-sm rounded-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -587,15 +587,15 @@ export default function AuthModals({
           {/* ADMIN PORTAL — AUTHENTICATED DASHBOARD */}
           {isAdminPortal && currentAdmin && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-neutral-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-orange-200">
                 <div>
-                  <div className="text-sm font-display font-bold text-[#111111]">
+                  <div className="text-sm font-display font-bold text-[#1C1917]">
                     {currentAdmin.name}{' '}
-                    <span className="font-mono text-xs font-medium text-[#E31E24]">
+                    <span className="font-mono text-xs font-medium text-[#C2410C]">
                       ({currentAdmin.role})
                     </span>
                   </div>
-                  <div className="text-xs text-neutral-500">
+                  <div className="text-xs text-stone-500">
                     {currentAdmin.email} · Verified by /api/admin middleware ·{' '}
                     {dashboard?.storageMode === 'mongodb'
                       ? 'MongoDB Connected'
@@ -608,7 +608,7 @@ export default function AuthModals({
                     type="button"
                     onClick={() => loadAdminDashboard()}
                     disabled={loadingDashboard}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#111111] bg-[#F7F7F7] hover:bg-neutral-200 border border-neutral-200 rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#1C1917] bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-orange-200 rounded-md transition-colors cursor-pointer"
                   >
                     <RefreshCw
                       className={`w-3.5 h-3.5 ${loadingDashboard ? 'animate-spin' : ''}`}
@@ -618,7 +618,7 @@ export default function AuthModals({
                   <button
                     type="button"
                     onClick={handleAdminLogout}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#111111] hover:bg-neutral-800 rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[#1C1917] hover:bg-[#292524] rounded-md transition-colors cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
@@ -627,7 +627,7 @@ export default function AuthModals({
               </div>
 
               {error && (
-                <p className="flex items-start gap-2 text-xs font-medium text-[#E31E24]">
+                <p className="flex items-start gap-2 text-xs font-medium text-[#C2410C]">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </p>
@@ -636,39 +636,39 @@ export default function AuthModals({
               {dashboard && (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 bg-[#F7F7F7] border border-neutral-200 rounded-lg">
-                      <div className="text-xs text-neutral-500">Total Accounts</div>
-                      <div className="mt-1 font-display text-2xl font-extrabold text-[#111111] tabular-nums">
+                    <div className="p-3.5 bg-[#FFF7ED] border border-orange-200 rounded-lg">
+                      <div className="text-xs text-stone-500">Total Accounts</div>
+                      <div className="mt-1 font-display text-2xl font-extrabold text-[#1C1917] tabular-nums">
                         {dashboard.stats.totalAccounts}
                       </div>
                     </div>
-                    <div className="p-3.5 bg-[#F7F7F7] border border-neutral-200 rounded-lg">
-                      <div className="text-xs text-neutral-500">Admin Accounts</div>
-                      <div className="mt-1 font-display text-2xl font-extrabold text-[#E31E24] tabular-nums">
+                    <div className="p-3.5 bg-[#FFF7ED] border border-orange-200 rounded-lg">
+                      <div className="text-xs text-stone-500">Admin Accounts</div>
+                      <div className="mt-1 font-display text-2xl font-extrabold text-[#C2410C] tabular-nums">
                         {dashboard.stats.adminAccounts}
                       </div>
                     </div>
-                    <div className="p-3.5 bg-[#F7F7F7] border border-neutral-200 rounded-lg">
-                      <div className="text-xs text-neutral-500">Standard Users</div>
-                      <div className="mt-1 font-display text-2xl font-extrabold text-[#111111] tabular-nums">
+                    <div className="p-3.5 bg-[#FFF7ED] border border-orange-200 rounded-lg">
+                      <div className="text-xs text-stone-500">Standard Users</div>
+                      <div className="mt-1 font-display text-2xl font-extrabold text-[#1C1917] tabular-nums">
                         {dashboard.stats.standardUsers}
                       </div>
                     </div>
-                    <div className="p-3.5 bg-[#F7F7F7] border border-neutral-200 rounded-lg">
-                      <div className="text-xs text-neutral-500">Failed Logins</div>
-                      <div className="mt-1 font-display text-2xl font-extrabold text-[#111111] tabular-nums">
+                    <div className="p-3.5 bg-[#FFF7ED] border border-orange-200 rounded-lg">
+                      <div className="text-xs text-stone-500">Failed Logins</div>
+                      <div className="mt-1 font-display text-2xl font-extrabold text-[#1C1917] tabular-nums">
                         {dashboard.stats.recordedFailedAttempts}
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-sm font-bold text-[#111111] mb-2.5">
+                    <h3 className="font-display text-sm font-bold text-[#1C1917] mb-2.5">
                       Registered Users & Admins
                     </h3>
-                    <div className="border border-neutral-200 rounded-lg overflow-x-auto">
+                    <div className="border border-orange-200 rounded-lg overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#F7F7F7] border-b border-neutral-200 text-neutral-600">
+                        <thead className="bg-[#FFF7ED] border-b border-orange-200 text-stone-600">
                           <tr>
                             <th className="py-2.5 px-3 font-semibold">Name</th>
                             <th className="py-2.5 px-3 font-semibold">Email</th>
@@ -678,19 +678,19 @@ export default function AuthModals({
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-200">
+                        <tbody className="divide-y divide-orange-100">
                           {dashboard.accounts.map((acc) => (
                             <tr key={acc.id} className="bg-white">
-                              <td className="py-2.5 px-3 font-medium text-[#111111]">
+                              <td className="py-2.5 px-3 font-medium text-[#1C1917]">
                                 {acc.name}
                               </td>
-                              <td className="py-2.5 px-3 text-neutral-600 font-mono">
+                              <td className="py-2.5 px-3 text-stone-600 font-mono">
                                 {acc.email}
                               </td>
-                              <td className="py-2.5 px-3 font-mono font-semibold text-[#111111]">
+                              <td className="py-2.5 px-3 font-mono font-semibold text-[#1C1917]">
                                 {acc.role}
                               </td>
-                              <td className="py-2.5 px-3 text-right font-mono tabular-nums text-neutral-700">
+                              <td className="py-2.5 px-3 text-right font-mono tabular-nums text-stone-700">
                                 {acc.failedLoginAttempts}
                               </td>
                             </tr>
@@ -710,7 +710,7 @@ export default function AuthModals({
               <div
                 className={`grid ${
                   authStatus?.canBootstrapFirstAdmin ? 'grid-cols-3' : 'grid-cols-2'
-                } border border-neutral-200 rounded-lg p-1 bg-[#F7F7F7] gap-1`}
+                } border border-orange-200 rounded-lg p-1 bg-[#FFF7ED] gap-1`}
               >
                 <button
                   type="button"
@@ -720,8 +720,8 @@ export default function AuthModals({
                   }}
                   className={`py-2 px-2 text-xs font-display font-bold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     tab === 'login'
-                      ? 'bg-white text-[#111111] shadow-sm'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   Admin Login
@@ -734,8 +734,8 @@ export default function AuthModals({
                   }}
                   className={`py-2 px-2 text-xs font-display font-bold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     tab === 'signup'
-                      ? 'bg-white text-[#111111] shadow-sm'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   Admin Signup
@@ -749,8 +749,8 @@ export default function AuthModals({
                     }}
                     className={`py-2 px-2 text-xs font-display font-bold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       tab === 'bootstrap'
-                        ? 'bg-white text-[#E31E24] shadow-sm'
-                        : 'text-neutral-600 hover:text-[#111111]'
+                        ? 'bg-white text-[#C2410C] shadow-sm'
+                        : 'text-stone-600 hover:text-[#1C1917]'
                     }`}
                   >
                     First Setup
@@ -759,7 +759,7 @@ export default function AuthModals({
               </div>
 
               {tab === 'bootstrap' && (
-                <p className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed">
+                <p className="p-3 bg-[#FFF7ED] border border-orange-200 rounded-md text-xs text-stone-700 leading-relaxed">
                   No admin exists yet and <span className="font-mono">ADMIN_INVITE_CODE</span> is
                   not configured. Claim the initial superadmin account below — this one-time route
                   locks automatically once claimed.
@@ -767,7 +767,7 @@ export default function AuthModals({
               )}
 
               {authStatus && !authStatus.hasAdmin && tab === 'signup' && authStatus.inviteCodeConfigured && (
-                <p className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed">
+                <p className="p-3 bg-[#FFF7ED] border border-orange-200 rounded-md text-xs text-stone-700 leading-relaxed">
                   {authStatus.storageMode === 'memory'
                     ? 'No admin account is registered in the current preview session yet. Create your admin account below with your Admin Invite Code, or use Google Admin Sign-In.'
                     : 'No admin account exists yet. Create your first admin account below with your Admin Invite Code, or use Google Admin Sign-In.'}
@@ -775,7 +775,7 @@ export default function AuthModals({
               )}
 
               {tab === 'signup' && authStatus && !authStatus.inviteCodeConfigured && (
-                <p className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed">
+                <p className="p-3 bg-[#FFF7ED] border border-orange-200 rounded-md text-xs text-stone-700 leading-relaxed">
                   Configure <span className="font-mono">ADMIN_INVITE_CODE</span> in server Secrets
                   to authorize invite-code admin signups
                   {authStatus.canBootstrapFirstAdmin
@@ -787,7 +787,7 @@ export default function AuthModals({
               <form onSubmit={handleAdminSubmit} className="space-y-4" noValidate>
                 {(tab === 'signup' || tab === 'bootstrap') && (
                   <div>
-                    <label className="block text-xs font-semibold text-[#111111] mb-1">
+                    <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                       Admin Full Name
                     </label>
                     <input
@@ -795,63 +795,63 @@ export default function AuthModals({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Suryajeet Operations Admin"
-                      className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                     Admin Email
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@suryajeetlogistics.com"
-                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111] mb-1">
+                  <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={tab === 'login' ? 'Enter admin password' : 'Minimum 8 characters'}
-                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                     />
                   </div>
                 </div>
 
                 {tab === 'signup' && (
                   <div>
-                    <label className="block text-xs font-semibold text-[#111111] mb-1">
+                    <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                       Admin Invite Code
                     </label>
                     <div className="relative">
-                      <KeyRound className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <KeyRound className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="password"
                         value={inviteCode}
                         onChange={(e) => setInviteCode(e.target.value)}
                         placeholder="Enter server ADMIN_INVITE_CODE"
-                        className="w-full h-11 pl-10 pr-3.5 rounded-md border border-neutral-300 font-mono text-sm focus:outline-none focus:border-[#E31E24]"
+                        className="w-full h-11 pl-10 pr-3.5 rounded-md border border-orange-200 font-mono text-sm focus:outline-none focus:border-[#C2410C]"
                       />
                     </div>
                   </div>
                 )}
 
                 {error && (
-                  <p className="flex items-start gap-2 text-xs font-medium text-[#E31E24]">
+                  <p className="flex items-start gap-2 text-xs font-medium text-[#C2410C]">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </p>
@@ -860,7 +860,7 @@ export default function AuthModals({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full h-11 bg-[#E31E24] hover:bg-[#C4161C] disabled:opacity-60 text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
+                  className="w-full h-11 bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
                 >
                   {submitting
                     ? 'Verifying...'
@@ -871,23 +871,23 @@ export default function AuthModals({
                         : 'Create Admin Account'}
                 </button>
 
-                <p className="text-[11px] text-neutral-500 leading-relaxed">
+                <p className="text-[11px] text-stone-500 leading-relaxed">
                   Protected by IP brute-force lockout (5 failed attempts / 15 min) and HTTP-only
                   Secure JWT cookies.
                 </p>
               </form>
 
               <div className="relative flex items-center py-0.5">
-                <div className="flex-grow border-t border-neutral-200" />
-                <span className="px-3 text-[11px] font-medium text-neutral-400">or</span>
-                <div className="flex-grow border-t border-neutral-200" />
+                <div className="flex-grow border-t border-orange-200" />
+                <span className="px-3 text-[11px] font-medium text-stone-400">or</span>
+                <div className="flex-grow border-t border-orange-200" />
               </div>
 
               <button
                 type="button"
                 disabled={submitting}
                 onClick={handleGoogleAdminSignIn}
-                className="w-full h-11 bg-white hover:bg-neutral-50 disabled:opacity-60 text-[#111111] border border-neutral-300 font-display font-bold text-sm rounded-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+                className="w-full h-11 bg-white hover:bg-[#FFF7ED] disabled:opacity-60 text-[#1C1917] border border-orange-200 font-display font-bold text-sm rounded-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                   <path

@@ -69,9 +69,9 @@ export default function Navbar({
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 w-full bg-[#111111]/85 backdrop-blur-md text-white border-b border-white/15"
+      className="sticky top-0 z-40 w-full bg-[#1C1917]/90 backdrop-blur-md text-white border-b border-orange-200/20"
       style={{
-        backgroundImage: `linear-gradient(to right, rgba(17,17,17,0.88), rgba(17,17,17,0.78)), url('${HERO_IMAGE}')`,
+        backgroundImage: `linear-gradient(to right, rgba(28,25,23,0.90), rgba(67,20,7,0.78)), url('${HERO_IMAGE}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center top',
       }}
@@ -86,7 +86,7 @@ export default function Navbar({
             setOpenMenu(null);
             setMobileOpen(false);
           }}
-          className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+          className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
         >
           <svg
             width="26"
@@ -96,19 +96,18 @@ export default function Navbar({
             aria-hidden="true"
             className="shrink-0"
           >
-            <rect width="28" height="28" rx="4" fill="#E31E24" />
+            <rect width="28" height="28" rx="4" fill="#C2410C" />
             <path
               d="M7 18.5L13.5 9.5H20.5L14 18.5H7Z"
               fill="#FFFFFF"
             />
             <path
               d="M15.5 18.5L18.5 14.2H21.5L18.5 18.5H15.5Z"
-              fill="#FFFFFF"
-              fillOpacity="0.65"
+              fill="#FED7AA"
             />
           </svg>
           <span className="font-display text-sm sm:text-lg font-extrabold tracking-tight text-white">
-            Suryajeet <span className="text-[#E31E24]">Logistics</span>
+            Suryajeet <span className="text-[#FB923C]">Logistics</span>
           </span>
         </a>
 
@@ -120,18 +119,18 @@ export default function Navbar({
               type="button"
               aria-expanded={openMenu === 'services'}
               onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-neutral-200 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-orange-50/90 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
             >
               <span>Services</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
-                  openMenu === 'services' ? 'rotate-180 text-[#E31E24]' : ''
+                className={`w-4 h-4 text-orange-200/80 transition-transform duration-150 ${
+                  openMenu === 'services' ? 'rotate-180 text-[#FB923C]' : ''
                 }`}
               />
             </button>
 
             {openMenu === 'services' && (
-              <div className="absolute left-0 top-full mt-2 w-[540px] bg-white text-[#111111] rounded-lg shadow-2xl border border-neutral-200 p-4 grid grid-cols-2 gap-2">
+              <div className="absolute left-0 top-full mt-2 w-[540px] bg-white text-[#1C1917] rounded-lg shadow-2xl border border-orange-200 p-4 grid grid-cols-2 gap-2">
                 {CORE_SERVICES.map((service) => (
                   <button
                     key={service.id}
@@ -140,27 +139,27 @@ export default function Navbar({
                       setOpenMenu(null);
                       onSelectService(service);
                     }}
-                    className="text-left p-3 rounded-md hover:bg-[#F7F7F7] transition-colors duration-150 group cursor-pointer"
+                    className="text-left p-3 rounded-md hover:bg-[#FFF7ED] transition-colors duration-150 group cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-[#111111] group-hover:text-[#E31E24] transition-colors">
+                      <span className="font-display text-sm font-bold text-[#1C1917] group-hover:text-[#C2410C] transition-colors">
                         {service.title}
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-stone-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <p className="mt-1 text-xs text-neutral-600 line-clamp-2 leading-relaxed">
+                    <p className="mt-1 text-xs text-stone-600 line-clamp-2 leading-relaxed">
                       {service.shortDesc}
                     </p>
                   </button>
                 ))}
-                <div className="col-span-2 pt-2 mt-1 border-t border-neutral-200 flex items-center justify-between px-2">
-                  <span className="text-xs text-neutral-500">
+                <div className="col-span-2 pt-2 mt-1 border-t border-orange-100 flex items-center justify-between px-2">
+                  <span className="text-xs text-stone-500">
                     Integrated pan-India parcel & freight network
                   </span>
                   <button
                     type="button"
                     onClick={() => scrollToSection('services')}
-                    className="text-xs font-semibold text-[#E31E24] hover:underline whitespace-nowrap cursor-pointer"
+                    className="text-xs font-semibold text-[#C2410C] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     View all services
                   </button>
@@ -175,18 +174,18 @@ export default function Navbar({
               type="button"
               aria-expanded={openMenu === 'solutions'}
               onClick={() => setOpenMenu(openMenu === 'solutions' ? null : 'solutions')}
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-neutral-200 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+              className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-orange-50/90 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
             >
               <span>Solutions</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
-                  openMenu === 'solutions' ? 'rotate-180 text-[#E31E24]' : ''
+                className={`w-4 h-4 text-orange-200/80 transition-transform duration-150 ${
+                  openMenu === 'solutions' ? 'rotate-180 text-[#FB923C]' : ''
                 }`}
               />
             </button>
 
             {openMenu === 'solutions' && (
-              <div className="absolute left-0 top-full mt-2 w-[360px] bg-white text-[#111111] rounded-lg shadow-2xl border border-neutral-200 p-3 flex flex-col gap-1">
+              <div className="absolute left-0 top-full mt-2 w-[360px] bg-white text-[#1C1917] rounded-lg shadow-2xl border border-orange-200 p-3 flex flex-col gap-1">
                 {SOLUTIONS.map((solution) => (
                   <button
                     key={solution.id}
@@ -195,15 +194,15 @@ export default function Navbar({
                       setOpenMenu(null);
                       onSelectSolution(solution);
                     }}
-                    className="text-left p-3 rounded-md hover:bg-[#F7F7F7] transition-colors duration-150 group cursor-pointer"
+                    className="text-left p-3 rounded-md hover:bg-[#FFF7ED] transition-colors duration-150 group cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-[#111111] group-hover:text-[#E31E24] transition-colors">
+                      <span className="font-display text-sm font-bold text-[#1C1917] group-hover:text-[#C2410C] transition-colors">
                         {solution.title}
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-stone-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </div>
-                    <p className="mt-1 text-xs text-neutral-600 leading-relaxed">
+                    <p className="mt-1 text-xs text-stone-600 leading-relaxed">
                       {solution.shortDesc}
                     </p>
                   </button>
@@ -218,7 +217,7 @@ export default function Navbar({
               setOpenMenu(null);
               onNavigateTrack();
             }}
-            className="py-2 text-sm font-medium text-neutral-200 hover:text-white border-b-2 border-transparent hover:border-[#E31E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+            className="py-2 text-sm font-medium text-orange-50/90 hover:text-white border-b-2 border-transparent hover:border-[#FB923C] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
           >
             Track
           </button>
@@ -229,7 +228,7 @@ export default function Navbar({
               setOpenMenu(null);
               onOpenSupport();
             }}
-            className="py-2 text-sm font-medium text-neutral-200 hover:text-white border-b-2 border-transparent hover:border-[#E31E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+            className="py-2 text-sm font-medium text-orange-50/90 hover:text-white border-b-2 border-transparent hover:border-[#FB923C] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
           >
             Support
           </button>
@@ -237,7 +236,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => scrollToSection('metrics')}
-            className="py-2 text-sm font-medium text-neutral-200 hover:text-white border-b-2 border-transparent hover:border-[#E31E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E31E24]"
+            className="py-2 text-sm font-medium text-orange-50/90 hover:text-white border-b-2 border-transparent hover:border-[#FB923C] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F97316]"
           >
             About Us
           </button>
@@ -252,7 +251,7 @@ export default function Navbar({
               setMobileOpen(false);
               onOpenUserLogin();
             }}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-neutral-100 hover:text-white border border-white/30 hover:border-white/70 bg-white/[0.06] hover:bg-white/12 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-orange-50 hover:text-white border border-orange-200/35 hover:border-orange-200/75 bg-white/[0.07] hover:bg-white/15 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <User className="w-3.5 h-3.5 shrink-0" />
             <span className="max-w-[92px] truncate">
@@ -274,9 +273,9 @@ export default function Navbar({
               setMobileOpen(false);
               onOpenAdminLogin();
             }}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/25 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31E24]"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-white bg-white/15 hover:bg-white/25 border border-orange-200/30 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB923C]"
           >
-            <Shield className="w-3.5 h-3.5 text-[#E31E24] shrink-0" />
+            <Shield className="w-3.5 h-3.5 text-[#FB923C] shrink-0" />
             <span>
               {currentAdmin ? (
                 'Admin Panel'
@@ -296,7 +295,7 @@ export default function Navbar({
               setMobileOpen(false);
               onNavigateShip();
             }}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#E31E24] hover:bg-[#C4161C] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Ship Now
           </button>
@@ -306,7 +305,7 @@ export default function Navbar({
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-neutral-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-orange-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -315,7 +314,7 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#181818] border-t border-white/10 px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-[#1C1917] border-t border-orange-200/15 px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
           <div>
             <button
               type="button"
@@ -326,8 +325,8 @@ export default function Navbar({
             >
               <span>Services</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 transition-transform ${
-                  mobileSubmenu === 'services' ? 'rotate-180 text-[#E31E24]' : ''
+                className={`w-4 h-4 text-orange-200/70 transition-transform ${
+                  mobileSubmenu === 'services' ? 'rotate-180 text-[#FB923C]' : ''
                 }`}
               />
             </button>
@@ -341,7 +340,7 @@ export default function Navbar({
                       setMobileOpen(false);
                       onSelectService(service);
                     }}
-                    className="w-full text-left py-2.5 px-2 text-sm text-neutral-300 hover:text-white"
+                    className="w-full text-left py-2.5 px-2 text-sm text-orange-100/80 hover:text-white"
                   >
                     {service.title}
                   </button>
@@ -360,8 +359,8 @@ export default function Navbar({
             >
               <span>Solutions</span>
               <ChevronDown
-                className={`w-4 h-4 text-neutral-400 transition-transform ${
-                  mobileSubmenu === 'solutions' ? 'rotate-180 text-[#E31E24]' : ''
+                className={`w-4 h-4 text-orange-200/70 transition-transform ${
+                  mobileSubmenu === 'solutions' ? 'rotate-180 text-[#FB923C]' : ''
                 }`}
               />
             </button>
@@ -375,7 +374,7 @@ export default function Navbar({
                       setMobileOpen(false);
                       onSelectSolution(solution);
                     }}
-                    className="w-full text-left py-2.5 px-2 text-sm text-neutral-300 hover:text-white"
+                    className="w-full text-left py-2.5 px-2 text-sm text-orange-100/80 hover:text-white"
                   >
                     {solution.title}
                   </button>
@@ -421,7 +420,7 @@ export default function Navbar({
                 setMobileOpen(false);
                 onOpenUserLogin();
               }}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-white border border-white/25 rounded-md hover:bg-white/10 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-white border border-orange-200/25 rounded-md hover:bg-white/10 transition-colors"
             >
               <User className="w-3.5 h-3.5" />
               <span>{currentUser ? currentUser.name.split(' ')[0] : 'User Login'}</span>
@@ -432,9 +431,9 @@ export default function Navbar({
                 setMobileOpen(false);
                 onOpenAdminLogin();
               }}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-white bg-white/10 border border-white/20 rounded-md hover:bg-white/20 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-white bg-white/10 border border-orange-200/20 rounded-md hover:bg-white/20 transition-colors"
             >
-              <Shield className="w-3.5 h-3.5 text-[#E31E24]" />
+              <Shield className="w-3.5 h-3.5 text-[#FB923C]" />
               <span>{currentAdmin ? 'Admin Panel' : 'Admin Login'}</span>
             </button>
           </div>
@@ -446,7 +445,7 @@ export default function Navbar({
                 setMobileOpen(false);
                 onNavigateShip();
               }}
-              className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#E31E24] hover:bg-[#C4161C] rounded-md transition-colors"
+              className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-md transition-colors"
             >
               Ship Now
             </button>

@@ -30,8 +30,8 @@ export default function ConversionFooter({
   const [bgFailed, setBgFailed] = useState(false);
 
   return (
-    <div className="relative bg-[#111111] text-white overflow-hidden">
-      {/* Delivery Boy Wallpaper Background */}
+    <div className="relative bg-[#1C1917] text-white overflow-hidden">
+      {/* Sunrise Fleet & Logistics Hub Backdrop */}
       <div className="absolute inset-0 pointer-events-none select-none">
         {!bgFailed ? (
           <img
@@ -40,29 +40,29 @@ export default function ConversionFooter({
             aria-hidden="true"
             referrerPolicy="no-referrer"
             onError={() => setBgFailed(true)}
-            className="w-full h-full object-cover object-[center_25%] opacity-45"
+            className="w-full h-full object-cover object-center opacity-45"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#231011]" />
+          <div className="w-full h-full bg-gradient-to-br from-[#292524] via-[#1C1917] to-[#431407]" />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/80 to-black/90"
+          className="absolute inset-0 bg-gradient-to-b from-[#1C1917]/78 via-[#1C1917]/84 to-[#1C1917]/94"
           aria-hidden="true"
         />
       </div>
 
       {/* Bottom Conversion Banner */}
-      <section className="relative z-10 overflow-hidden border-b border-white/15">
+      <section className="relative z-10 overflow-hidden border-b border-orange-200/15">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
-              <p className="text-sm font-semibold text-[#E31E24]">
+              <p className="text-sm font-semibold text-[#FDBA74]">
                 Get Started Today
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
                 Ready to ship with Suryajeet Logistics?
               </h2>
-              <p className="text-base text-neutral-300 leading-relaxed">
+              <p className="text-base text-orange-100/80 leading-relaxed">
                 Book an immediate doorstep parcel pickup for personal items or activate a
                 corporate logistics account with volume rates and API credentials.
               </p>
@@ -72,7 +72,7 @@ export default function ConversionFooter({
               <button
                 type="button"
                 onClick={() => onOpenAccountModal('personal')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#E31E24] hover:bg-[#C4161C] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C2410C] hover:bg-[#9A3412] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Personal Shipping</span>
                 <ArrowRight className="w-4 h-4" />
@@ -81,7 +81,7 @@ export default function ConversionFooter({
               <button
                 type="button"
                 onClick={() => onOpenAccountModal('business')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white hover:bg-neutral-100 text-[#111111] font-display font-bold text-sm rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31E24]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#1C1917] font-display font-bold text-sm rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB923C]"
               >
                 <span>Business Account</span>
               </button>
@@ -104,35 +104,34 @@ export default function ConversionFooter({
                 aria-hidden="true"
                 className="shrink-0"
               >
-                <rect width="28" height="28" rx="4" fill="#E31E24" />
+                <rect width="28" height="28" rx="4" fill="#C2410C" />
                 <path d="M7 18.5L13.5 9.5H20.5L14 18.5H7Z" fill="#FFFFFF" />
                 <path
                   d="M15.5 18.5L18.5 14.2H21.5L18.5 18.5H15.5Z"
-                  fill="#FFFFFF"
-                  fillOpacity="0.65"
+                  fill="#FED7AA"
                 />
               </svg>
               <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                Suryajeet <span className="text-[#E31E24]">Logistics</span>
+                Suryajeet <span className="text-[#FB923C]">Logistics</span>
               </span>
             </div>
 
-            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
               Technology-driven express parcel, fulfillment warehousing, and heavy freight
               infrastructure built for reliability across India.
             </p>
 
-            <div className="space-y-2.5 text-xs text-neutral-400">
+            <div className="space-y-2.5 text-xs text-stone-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#FB923C] shrink-0 mt-0.5" />
                 <span>Plot 14, Logistics Park Sector 18, Gurugram, Haryana 122015</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-neutral-500 shrink-0" />
+                <Phone className="w-4 h-4 text-[#FB923C] shrink-0" />
                 <span className="tabular-nums">1800-209-7482 (24/7 Operations Desk)</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-neutral-500 shrink-0" />
+                <Mail className="w-4 h-4 text-[#FB923C] shrink-0" />
                 <span>support@suryajeetlogistics.com</span>
               </div>
             </div>
@@ -158,7 +157,7 @@ export default function ConversionFooter({
                   type="button"
                   aria-label={`Suryajeet Logistics on ${social.name}`}
                   onClick={onOpenSupport}
-                  className="w-9 h-9 rounded-md border border-white/15 bg-white/[0.03] hover:border-[#E31E24] hover:bg-[#E31E24] text-neutral-300 hover:text-white inline-flex items-center justify-center transition-colors duration-150 cursor-pointer"
+                  className="w-9 h-9 rounded-md border border-orange-200/20 bg-white/[0.04] hover:border-[#C2410C] hover:bg-[#C2410C] text-orange-100 hover:text-white inline-flex items-center justify-center transition-colors duration-150 cursor-pointer"
                 >
                   <svg
                     width="15"

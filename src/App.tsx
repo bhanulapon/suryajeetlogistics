@@ -212,7 +212,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#FFF7ED] text-[#1C1917]">
       <Navbar
         onNavigateTrack={() => scrollToHeroAndFocus('track')}
         onNavigateShip={() => scrollToHeroAndFocus('ship')}

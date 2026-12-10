@@ -1,3 +1,5 @@
+import sunriseLogisticsFleet from '../assets/images/sunrise_logistics_fleet_1796898489815.jpg';
+
 export type TrackingQueryType = 'tracking_id' | 'order_id' | 'mobile';
 
 export interface TrackingStep {
@@ -72,7 +74,7 @@ export interface ServiceItem {
   iconName: 'package' | 'warehouse' | 'truck' | 'container' | 'globe' | 'cpu';
 }
 
-export const HERO_IMAGE = '/src/assets/images/delivery_boy_wallpaper_1795773739137.jpg';
+export const HERO_IMAGE = sunriseLogisticsFleet;
 
 export const TRUST_METRICS = [
   {

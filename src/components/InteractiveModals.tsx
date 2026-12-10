@@ -30,13 +30,13 @@ function ModalShell({ title, subtitle, onClose, children }: ModalShellProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white text-[#111111] rounded-xl shadow-2xl border border-neutral-200"
+        className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white text-[#1C1917] rounded-xl shadow-2xl border border-orange-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#111111] text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div className="bg-[#1C1917] text-white px-6 py-5 flex items-start justify-between gap-4">
           <div>
             {subtitle && (
-              <p className="text-xs font-medium text-[#F5A3A6] mb-1">{subtitle}</p>
+              <p className="text-xs font-medium text-[#FDBA74] mb-1">{subtitle}</p>
             )}
             <h2 className="font-display text-xl font-bold text-white">{title}</h2>
           </div>
@@ -44,7 +44,7 @@ function ModalShell({ title, subtitle, onClose, children }: ModalShellProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-9 h-9 rounded-md inline-flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-md inline-flex items-center justify-center text-stone-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -73,24 +73,24 @@ export function ServiceDetailModal({
       onClose={onClose}
     >
       <div className="space-y-5">
-        <p className="text-sm text-neutral-700 leading-relaxed">{service.overview}</p>
+        <p className="text-sm text-stone-700 leading-relaxed">{service.overview}</p>
 
         <div className="space-y-2.5">
-          <h3 className="font-display text-sm font-bold text-[#111111]">
+          <h3 className="font-display text-sm font-bold text-[#1C1917]">
             Operational Capabilities
           </h3>
           <ul className="space-y-2">
             {service.capabilities.map((cap) => (
-              <li key={cap} className="flex items-start gap-2.5 text-sm text-neutral-700">
-                <Check className="w-4 h-4 text-[#E31E24] shrink-0 mt-0.5" />
+              <li key={cap} className="flex items-start gap-2.5 text-sm text-stone-700">
+                <Check className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                 <span>{cap}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="p-4 bg-[#F7F7F7] rounded-lg border border-neutral-200 flex items-start gap-3 text-xs text-neutral-700">
-          <ShieldCheck className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
+        <div className="p-4 bg-[#FFF7ED] rounded-lg border border-orange-200 flex items-start gap-3 text-xs text-stone-700">
+          <ShieldCheck className="w-4 h-4 text-[#1C1917] shrink-0 mt-0.5" />
           <span>{service.slaNote}</span>
         </div>
 
@@ -98,7 +98,7 @@ export function ServiceDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 text-xs font-semibold text-neutral-700 bg-white border border-neutral-300 hover:border-[#111111] rounded-md transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-xs font-semibold text-stone-700 bg-white border border-orange-200 hover:border-[#1C1917] rounded-md transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -108,7 +108,7 @@ export function ServiceDetailModal({
               onClose();
               onRequestAccount(service.id === 'express-parcel' ? 'personal' : 'business');
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#E31E24] hover:bg-[#C4161C] rounded-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-md transition-colors cursor-pointer"
           >
             <span>Get Started with {service.title}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -133,31 +133,31 @@ export function SolutionDetailModal({
   return (
     <ModalShell title={solution.title} subtitle={solution.kicker} onClose={onClose}>
       <div className="space-y-5">
-        <p className="text-sm text-neutral-700 leading-relaxed">{solution.overview}</p>
+        <p className="text-sm text-stone-700 leading-relaxed">{solution.overview}</p>
 
         <div className="space-y-2.5">
-          <h3 className="font-display text-sm font-bold text-[#111111]">
+          <h3 className="font-display text-sm font-bold text-[#1C1917]">
             What You Get
           </h3>
           <ul className="space-y-2">
             {solution.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700">
-                <Check className="w-4 h-4 text-[#E31E24] shrink-0 mt-0.5" />
+              <li key={item} className="flex items-start gap-2.5 text-sm text-stone-700">
+                <Check className="w-4 h-4 text-[#C2410C] shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-neutral-500">{solution.metricsLine}</span>
+        <div className="pt-3 border-t border-orange-200 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-stone-500">{solution.metricsLine}</span>
           <button
             type="button"
             onClick={() => {
               onClose();
               onStartMode(solution.ctaMode);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#E31E24] hover:bg-[#C4161C] rounded-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#C2410C] hover:bg-[#9A3412] rounded-md transition-colors cursor-pointer"
           >
             <span>{solution.ctaLabel}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -242,27 +242,27 @@ export function AccountBookingModal({
     >
       {submittedRef ? (
         <div className="py-4 space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#E31E24]/10 text-[#E31E24] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#C2410C]/10 text-[#C2410C] flex items-center justify-center">
             <Check className="w-6 h-6 stroke-[2.5]" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-display text-lg font-bold text-[#111111]">
+            <h3 className="font-display text-lg font-bold text-[#1C1917]">
               {isBusiness ? 'Business Account Request Confirmed' : 'Pickup Slot Registered'}
             </h3>
-            <p className="text-sm text-neutral-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               {isBusiness
                 ? `Our enterprise onboarding team will contact ${email} within 2 business hours with custom rate slabs and API sandbox credentials.`
                 : `A Suryajeet Logistics executive has been queued for pincode ${pickupPin}. Confirmation details have been sent to ${phone}.`}
             </p>
           </div>
-          <div className="p-4 bg-[#F7F7F7] border border-neutral-200 rounded-lg text-xs flex items-center justify-between">
-            <span className="text-neutral-600">Reference Number</span>
-            <span className="font-mono font-bold text-[#111111]">{submittedRef}</span>
+          <div className="p-4 bg-[#FFF7ED] border border-orange-200 rounded-lg text-xs flex items-center justify-between">
+            <span className="text-stone-600">Reference Number</span>
+            <span className="font-mono font-bold text-[#1C1917]">{submittedRef}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-11 bg-[#111111] hover:bg-neutral-800 text-white text-sm font-semibold rounded-md transition-colors cursor-pointer"
+            className="w-full h-11 bg-[#1C1917] hover:bg-[#292524] text-white text-sm font-semibold rounded-md transition-colors cursor-pointer"
           >
             Back to Suryajeet Logistics
           </button>
@@ -270,12 +270,12 @@ export function AccountBookingModal({
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {prefill?.estimatedPrice && (
-            <div className="p-3.5 bg-[#F7F7F7] border border-neutral-200 rounded-lg text-xs flex flex-wrap items-center justify-between gap-2">
-              <span className="font-semibold text-[#111111]">
+            <div className="p-3.5 bg-[#FFF7ED] border border-orange-200 rounded-lg text-xs flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold text-[#1C1917]">
                 {prefill.serviceOption} ({prefill.pickupPincode} → {prefill.deliveryPincode},{' '}
                 {prefill.weightKg} kg)
               </span>
-              <span className="font-mono font-bold text-[#E31E24] tabular-nums">
+              <span className="font-mono font-bold text-[#C2410C] tabular-nums">
                 Est. ₹{prefill.estimatedPrice}
               </span>
             </div>
@@ -283,7 +283,7 @@ export function AccountBookingModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Full Name
               </label>
               <input
@@ -291,13 +291,13 @@ export function AccountBookingModal({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
               />
             </div>
 
             {isBusiness ? (
               <div>
-                <label className="block text-xs font-semibold text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                   Company / Store Name
                 </label>
                 <input
@@ -305,12 +305,12 @@ export function AccountBookingModal({
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Verve Apparel Pvt. Ltd."
-                  className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                  className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
                 />
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-semibold text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                   Pickup Pincode
                 </label>
                 <input
@@ -320,7 +320,7 @@ export function AccountBookingModal({
                   value={pickupPin}
                   onChange={(e) => setPickupPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="110001"
-                  className="w-full h-11 px-3.5 rounded-md border border-neutral-300 font-mono text-sm focus:outline-none focus:border-[#E31E24]"
+                  className="w-full h-11 px-3.5 rounded-md border border-orange-200 font-mono text-sm focus:outline-none focus:border-[#C2410C]"
                 />
               </div>
             )}
@@ -328,7 +328,7 @@ export function AccountBookingModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Email Address
               </label>
               <input
@@ -336,12 +336,12 @@ export function AccountBookingModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Mobile Number
               </label>
               <input
@@ -349,20 +349,20 @@ export function AccountBookingModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="9876543210"
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 font-mono text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 font-mono text-sm focus:outline-none focus:border-[#C2410C]"
               />
             </div>
           </div>
 
           {isBusiness && (
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Estimated Monthly Shipment Volume
               </label>
               <select
                 value={monthlyVolume}
                 onChange={(e) => setMonthlyVolume(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 bg-white text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 bg-white text-sm focus:outline-none focus:border-[#C2410C]"
               >
                 <option>Under 100 shipments / month</option>
                 <option>100 – 1,000 shipments / month</option>
@@ -373,7 +373,7 @@ export function AccountBookingModal({
           )}
 
           {error && (
-            <p className="flex items-center gap-1.5 text-xs font-medium text-[#E31E24]">
+            <p className="flex items-center gap-1.5 text-xs font-medium text-[#C2410C]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{error}</span>
             </p>
@@ -381,7 +381,7 @@ export function AccountBookingModal({
 
           <button
             type="submit"
-            className="w-full h-12 bg-[#E31E24] hover:bg-[#C4161C] text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
+            className="w-full h-12 bg-[#C2410C] hover:bg-[#9A3412] text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
           >
             {isBusiness ? 'Request Business Account' : 'Confirm Pickup Booking'}
           </button>
@@ -439,26 +439,26 @@ export function SupportModal({
     >
       {ticketId ? (
         <div className="py-4 space-y-5">
-          <div className="w-12 h-12 rounded-full bg-[#E31E24]/10 text-[#E31E24] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#C2410C]/10 text-[#C2410C] flex items-center justify-center">
             <Check className="w-6 h-6 stroke-[2.5]" />
           </div>
           <div className="space-y-1.5">
-            <h3 className="font-display text-lg font-bold text-[#111111]">
+            <h3 className="font-display text-lg font-bold text-[#1C1917]">
               Support Ticket Created
             </h3>
-            <p className="text-sm text-neutral-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed">
               Our operations specialist has received your request and will respond via{' '}
-              <span className="font-semibold text-[#111111]">{contact}</span> within 30 minutes.
+              <span className="font-semibold text-[#1C1917]">{contact}</span> within 30 minutes.
             </p>
           </div>
-          <div className="p-4 bg-[#F7F7F7] border border-neutral-200 rounded-lg text-xs flex items-center justify-between">
-            <span className="text-neutral-600">Ticket ID</span>
-            <span className="font-mono font-bold text-[#111111]">{ticketId}</span>
+          <div className="p-4 bg-[#FFF7ED] border border-orange-200 rounded-lg text-xs flex items-center justify-between">
+            <span className="text-stone-600">Ticket ID</span>
+            <span className="font-mono font-bold text-[#1C1917]">{ticketId}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-11 bg-[#111111] hover:bg-neutral-800 text-white text-sm font-semibold rounded-md transition-colors cursor-pointer"
+            className="w-full h-11 bg-[#1C1917] hover:bg-[#292524] text-white text-sm font-semibold rounded-md transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -467,7 +467,7 @@ export function SupportModal({
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Tracking / AWB Number (Optional)
               </label>
               <input
@@ -475,18 +475,18 @@ export function SupportModal({
                 value={awb}
                 onChange={(e) => setAwb(e.target.value)}
                 placeholder="SJD84920144"
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 font-mono text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 font-mono text-sm focus:outline-none focus:border-[#C2410C]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-[#1C1917] mb-1">
                 Issue Category
               </label>
               <select
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-md border border-neutral-300 bg-white text-sm focus:outline-none focus:border-[#E31E24]"
+                className="w-full h-11 px-3.5 rounded-md border border-orange-200 bg-white text-sm focus:outline-none focus:border-[#C2410C]"
               >
                 <option>Delivery Delay or Reattempt</option>
                 <option>Pickup Reschedule</option>
@@ -498,7 +498,7 @@ export function SupportModal({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#111111] mb-1">
+            <label className="block text-xs font-semibold text-[#1C1917] mb-1">
               Phone Number or Email
             </label>
             <input
@@ -506,12 +506,12 @@ export function SupportModal({
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="9876543210 or name@company.com"
-              className="w-full h-11 px-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+              className="w-full h-11 px-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#111111] mb-1">
+            <label className="block text-xs font-semibold text-[#1C1917] mb-1">
               Details
             </label>
             <textarea
@@ -519,12 +519,12 @@ export function SupportModal({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share relevant delivery instructions or hub details..."
-              className="w-full p-3.5 rounded-md border border-neutral-300 text-sm focus:outline-none focus:border-[#E31E24]"
+              className="w-full p-3.5 rounded-md border border-orange-200 text-sm focus:outline-none focus:border-[#C2410C]"
             />
           </div>
 
           {error && (
-            <p className="flex items-center gap-1.5 text-xs font-medium text-[#E31E24]">
+            <p className="flex items-center gap-1.5 text-xs font-medium text-[#C2410C]">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{error}</span>
             </p>
@@ -532,7 +532,7 @@ export function SupportModal({
 
           <button
             type="submit"
-            className="w-full h-11 bg-[#E31E24] hover:bg-[#C4161C] text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
+            className="w-full h-11 bg-[#C2410C] hover:bg-[#9A3412] text-white font-display font-bold text-sm rounded-md transition-colors cursor-pointer"
           >
             Submit Support Request
           </button>
@@ -557,7 +557,7 @@ export function LegalModal({
     <ModalShell title={doc.title} subtitle={doc.updated} onClose={onClose}>
       <div className="space-y-4">
         {doc.paragraphs.map((p, idx) => (
-          <p key={idx} className="text-sm text-neutral-700 leading-relaxed">
+          <p key={idx} className="text-sm text-stone-700 leading-relaxed">
             {p}
           </p>
         ))}
@@ -565,7 +565,7 @@ export function LegalModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 text-xs font-semibold text-white bg-[#111111] hover:bg-neutral-800 rounded-md transition-colors cursor-pointer"
+            className="px-5 py-2.5 text-xs font-semibold text-white bg-[#1C1917] hover:bg-[#292524] rounded-md transition-colors cursor-pointer"
           >
             Close Policy
           </button>

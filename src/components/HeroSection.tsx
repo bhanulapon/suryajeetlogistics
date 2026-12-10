@@ -118,27 +118,27 @@ export default function HeroSection({
   return (
     <section
       id="hero-utility"
-      className="relative bg-[#111111] text-white overflow-hidden"
+      className="relative bg-[#1C1917] text-white overflow-hidden"
     >
-      {/* Background Delivery Boy Wallpaper + Measured Contrast Scrim */}
+      {/* Sunrise Express Delivery Fleet & Modern Logistics Hub Backdrop + Measured Warm Scrim */}
       <div className="absolute inset-0 pointer-events-none select-none">
         {!heroImgFailed ? (
           <img
             src={HERO_IMAGE}
-            alt="Suryajeet Logistics courier holding a parcel beside his delivery scooter at dusk"
+            alt="Suryajeet Logistics sunrise express delivery fleet and modern automated logistics hub"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgFailed(true)}
-            className="w-full h-full object-cover object-[center_22%] opacity-80"
+            className="w-full h-full object-cover object-center opacity-90"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#231011]" />
+          <div className="w-full h-full bg-gradient-to-br from-[#292524] via-[#431407] to-[#7C2D12]" />
         )}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/40"
+          className="absolute inset-0 bg-gradient-to-r from-[#1C1917]/88 via-[#1C1917]/58 to-[#431407]/38"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#1C1917]/80 via-transparent to-[#1C1917]/25"
           aria-hidden="true"
         />
       </div>
@@ -148,7 +148,7 @@ export default function HeroSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Headline & Operational Value */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-sm font-medium text-[#F5A3A6] tracking-wide">
+            <p className="text-sm font-semibold text-[#FDBA74] tracking-wide">
               Suryajeet Logistics Supply Chain Network
             </p>
 
@@ -159,12 +159,12 @@ export default function HeroSection({
               Fast, Reliable, Fully Integrated Logistics
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed">
+            <p className="text-base sm:text-lg text-orange-50/90 max-w-xl leading-relaxed">
               From single doorstep parcels to nationwide enterprise freight, we combine automated
               sortation hubs, intelligent routing, and transparent last-mile execution across India.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-neutral-400 pt-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-orange-100/80 pt-1">
               <span>ISO 9001:2015 Certified</span>
               <span aria-hidden="true">·</span>
               <span>Automated Cross-Belt Hubs</span>
@@ -173,13 +173,13 @@ export default function HeroSection({
             </div>
 
             {/* Quick Sample Tracking Links */}
-            <div className="pt-3 border-t border-white/10 max-w-xl">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-400">
+            <div className="pt-3 border-t border-orange-200/20 max-w-xl">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-orange-100/80">
                 <span>Try live tracking:</span>
                 <button
                   type="button"
                   onClick={() => handleQuickSample('SJD84920144', 'tracking_id')}
-                  className="font-mono text-white hover:text-[#E31E24] underline underline-offset-4 transition-colors cursor-pointer"
+                  className="font-mono text-white hover:text-[#FDBA74] underline underline-offset-4 transition-colors cursor-pointer"
                 >
                   SJD84920144
                 </button>
@@ -187,7 +187,7 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => handleQuickSample('SJD30291847', 'tracking_id')}
-                  className="font-mono text-white hover:text-[#E31E24] underline underline-offset-4 transition-colors cursor-pointer"
+                  className="font-mono text-white hover:text-[#FDBA74] underline underline-offset-4 transition-colors cursor-pointer"
                 >
                   SJD30291847
                 </button>
@@ -195,7 +195,7 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => handleQuickSample('ORD-99241', 'order_id')}
-                  className="font-mono text-white hover:text-[#E31E24] underline underline-offset-4 transition-colors cursor-pointer"
+                  className="font-mono text-white hover:text-[#FDBA74] underline underline-offset-4 transition-colors cursor-pointer"
                 >
                   ORD-99241
                 </button>
@@ -203,14 +203,14 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Column: Elevated White Utility Card */}
+          {/* Right Column: Elevated Crisp White Utility Card */}
           <div className="lg:col-span-5">
-            <div className="bg-white text-[#111111] rounded-xl shadow-2xl border border-neutral-200 overflow-hidden">
+            <div className="bg-white text-[#1C1917] rounded-xl shadow-2xl border border-orange-200 overflow-hidden">
               {/* Two-Tab Header */}
               <div
                 role="tablist"
                 aria-label="Shipment utility tools"
-                className="grid grid-cols-2 border-b border-neutral-200 bg-[#F7F7F7]"
+                className="grid grid-cols-2 border-b border-orange-200 bg-[#FFF7ED]"
               >
                 <button
                   type="button"
@@ -219,19 +219,19 @@ export default function HeroSection({
                   onClick={() => onTabChange('track')}
                   className={`relative py-4 px-4 text-sm font-display font-bold flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                     activeTab === 'track'
-                      ? 'bg-white text-[#111111]'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917]'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   <Search
                     className={`w-4 h-4 ${
-                      activeTab === 'track' ? 'text-[#E31E24]' : 'text-neutral-500'
+                      activeTab === 'track' ? 'text-[#C2410C]' : 'text-stone-500'
                     }`}
                   />
                   <span>Track Order</span>
                   {activeTab === 'track' && (
                     <span
-                      className="absolute bottom-0 inset-x-0 h-[3px] bg-[#E31E24]"
+                      className="absolute bottom-0 inset-x-0 h-[3px] bg-[#C2410C]"
                       aria-hidden="true"
                     />
                   )}
@@ -244,19 +244,19 @@ export default function HeroSection({
                   onClick={() => onTabChange('ship')}
                   className={`relative py-4 px-4 text-sm font-display font-bold flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                     activeTab === 'ship'
-                      ? 'bg-white text-[#111111]'
-                      : 'text-neutral-600 hover:text-[#111111]'
+                      ? 'bg-white text-[#1C1917]'
+                      : 'text-stone-600 hover:text-[#1C1917]'
                   }`}
                 >
                   <Package
                     className={`w-4 h-4 ${
-                      activeTab === 'ship' ? 'text-[#E31E24]' : 'text-neutral-500'
+                      activeTab === 'ship' ? 'text-[#C2410C]' : 'text-stone-500'
                     }`}
                   />
                   <span>Ship Order</span>
                   {activeTab === 'ship' && (
                     <span
-                      className="absolute bottom-0 inset-x-0 h-[3px] bg-[#E31E24]"
+                      className="absolute bottom-0 inset-x-0 h-[3px] bg-[#C2410C]"
                       aria-hidden="true"
                     />
                   )}
@@ -268,7 +268,7 @@ export default function HeroSection({
                 {activeTab === 'track' ? (
                   <form onSubmit={handleTrackForm} className="space-y-5" noValidate>
                     <div>
-                      <p className="text-xs font-semibold text-neutral-500 mb-3">
+                      <p className="text-xs font-semibold text-stone-500 mb-3">
                         Track shipment by
                       </p>
                       <div
@@ -283,8 +283,8 @@ export default function HeroSection({
                               key={option.value}
                               className={`flex items-center gap-2 px-2.5 py-2.5 rounded-md border text-xs font-semibold cursor-pointer transition-colors duration-150 ${
                                 isSelected
-                                  ? 'border-[#E31E24] bg-[#E31E24]/[0.04] text-[#111111]'
-                                  : 'border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300'
+                                  ? 'border-[#C2410C] bg-[#FFF7ED] text-[#1C1917]'
+                                  : 'border-orange-200 bg-white text-stone-600 hover:border-orange-300'
                               }`}
                             >
                               <input
@@ -300,12 +300,12 @@ export default function HeroSection({
                               />
                               <span
                                 className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
-                                  isSelected ? 'border-[#E31E24]' : 'border-neutral-400'
+                                  isSelected ? 'border-[#C2410C]' : 'border-stone-400'
                                 }`}
                                 aria-hidden="true"
                               >
                                 {isSelected && (
-                                  <span className="w-2 h-2 rounded-full bg-[#E31E24]" />
+                                  <span className="w-2 h-2 rounded-full bg-[#C2410C]" />
                                 )}
                               </span>
                               <span className="truncate">{option.label}</span>
@@ -318,7 +318,7 @@ export default function HeroSection({
                     <div>
                       <label
                         htmlFor="tracking-query-input"
-                        className="block text-sm font-semibold text-[#111111] mb-1.5"
+                        className="block text-sm font-semibold text-[#1C1917] mb-1.5"
                       >
                         {activeQueryOption.label}
                       </label>
@@ -332,10 +332,10 @@ export default function HeroSection({
                           if (trackError) setTrackError('');
                         }}
                         placeholder={activeQueryOption.placeholder}
-                        className="w-full h-12 px-4 rounded-md border border-neutral-300 bg-white text-[#111111] placeholder:text-neutral-400 font-mono text-sm focus:outline-none focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15 transition-colors"
+                        className="w-full h-12 px-4 rounded-md border border-orange-200 bg-white text-[#1C1917] placeholder:text-stone-400 font-mono text-sm focus:outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-colors"
                       />
                       {trackError && (
-                        <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#E31E24]">
+                        <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C2410C]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{trackError}</span>
                         </p>
@@ -344,13 +344,13 @@ export default function HeroSection({
 
                     <button
                       type="submit"
-                      className="w-full h-12 px-6 bg-[#E31E24] hover:bg-[#C4161C] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+                      className="w-full h-12 px-6 bg-[#C2410C] hover:bg-[#9A3412] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1917]"
                     >
                       <span>Track Order</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
-                    <p className="text-xs text-neutral-500 leading-relaxed">
+                    <p className="text-xs text-stone-500 leading-relaxed">
                       Enter any Tracking ID, Order ID, or registered mobile number to inspect
                       live hub scans and delivery milestones.
                     </p>
@@ -362,12 +362,12 @@ export default function HeroSection({
                         <div>
                           <label
                             htmlFor="pickup-pincode"
-                            className="block text-xs font-semibold text-[#111111] mb-1.5"
+                            className="block text-xs font-semibold text-[#1C1917] mb-1.5"
                           >
                             Pickup Pincode
                           </label>
                           <div className="relative">
-                            <MapPin className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <MapPin className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
                               ref={pickupInputRef}
                               id="pickup-pincode"
@@ -380,7 +380,7 @@ export default function HeroSection({
                                 if (shipError) setShipError('');
                               }}
                               placeholder="110001"
-                              className="w-full h-11 pl-9 pr-3 rounded-md border border-neutral-300 bg-white text-[#111111] font-mono text-sm placeholder:text-neutral-400 focus:outline-none focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                              className="w-full h-11 pl-9 pr-3 rounded-md border border-orange-200 bg-white text-[#1C1917] font-mono text-sm placeholder:text-stone-400 focus:outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                             />
                           </div>
                         </div>
@@ -388,12 +388,12 @@ export default function HeroSection({
                         <div>
                           <label
                             htmlFor="delivery-pincode"
-                            className="block text-xs font-semibold text-[#111111] mb-1.5"
+                            className="block text-xs font-semibold text-[#1C1917] mb-1.5"
                           >
                             Delivery Pincode
                           </label>
                           <div className="relative">
-                            <MapPin className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                            <MapPin className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
                               id="delivery-pincode"
                               type="text"
@@ -405,7 +405,7 @@ export default function HeroSection({
                                 if (shipError) setShipError('');
                               }}
                               placeholder="400001"
-                              className="w-full h-11 pl-9 pr-3 rounded-md border border-neutral-300 bg-white text-[#111111] font-mono text-sm placeholder:text-neutral-400 focus:outline-none focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                              className="w-full h-11 pl-9 pr-3 rounded-md border border-orange-200 bg-white text-[#1C1917] font-mono text-sm placeholder:text-stone-400 focus:outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                             />
                           </div>
                         </div>
@@ -415,7 +415,7 @@ export default function HeroSection({
                         <div className="flex items-center justify-between mb-1.5">
                           <label
                             htmlFor="package-weight"
-                            className="text-xs font-semibold text-[#111111]"
+                            className="text-xs font-semibold text-[#1C1917]"
                           >
                             Package Weight (kg)
                           </label>
@@ -427,8 +427,8 @@ export default function HeroSection({
                                 onClick={() => setWeightKg(String(w))}
                                 className={`px-2 py-0.5 text-[11px] font-mono rounded border transition-colors cursor-pointer ${
                                   parseFloat(weightKg) === w
-                                    ? 'border-[#111111] bg-[#111111] text-white'
-                                    : 'border-neutral-200 text-neutral-600 hover:border-neutral-400'
+                                    ? 'border-[#1C1917] bg-[#1C1917] text-white'
+                                    : 'border-orange-200 text-stone-600 hover:border-orange-400'
                                 }`}
                               >
                                 {w}kg
@@ -437,7 +437,7 @@ export default function HeroSection({
                           </div>
                         </div>
                         <div className="relative">
-                          <Scale className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Scale className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             id="package-weight"
                             type="number"
@@ -450,16 +450,16 @@ export default function HeroSection({
                               if (shipError) setShipError('');
                             }}
                             placeholder="1.0"
-                            className="w-full h-11 pl-9 pr-12 rounded-md border border-neutral-300 bg-white text-[#111111] font-mono text-sm placeholder:text-neutral-400 focus:outline-none focus:border-[#E31E24] focus:ring-2 focus:ring-[#E31E24]/15"
+                            className="w-full h-11 pl-9 pr-12 rounded-md border border-orange-200 bg-white text-[#1C1917] font-mono text-sm placeholder:text-stone-400 focus:outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15"
                           />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-neutral-500">
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-500">
                             kg
                           </span>
                         </div>
                       </div>
 
                       {shipError && (
-                        <p className="flex items-center gap-1.5 text-xs font-medium text-[#E31E24]">
+                        <p className="flex items-center gap-1.5 text-xs font-medium text-[#C2410C]">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{shipError}</span>
                         </p>
@@ -467,7 +467,7 @@ export default function HeroSection({
 
                       <button
                         type="submit"
-                        className="w-full h-11 px-5 bg-[#E31E24] hover:bg-[#C4161C] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full h-11 px-5 bg-[#C2410C] hover:bg-[#9A3412] text-white font-display font-bold text-sm rounded-md transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <span>Calculate Instant Rate</span>
                         <ArrowRight className="w-4 h-4" />
@@ -476,12 +476,12 @@ export default function HeroSection({
 
                     {/* Rate Estimate Output */}
                     {rateEstimate && chosenOption && (
-                      <div className="pt-4 border-t border-neutral-200 space-y-3">
-                        <div className="flex items-center justify-between text-xs text-neutral-600">
-                          <span className="font-medium text-[#111111]">
+                      <div className="pt-4 border-t border-orange-200 space-y-3">
+                        <div className="flex items-center justify-between text-xs text-stone-600">
+                          <span className="font-medium text-[#1C1917]">
                             {rateEstimate.pickupCity} → {rateEstimate.deliveryCity}
                           </span>
-                          <span className="tabular-nums text-neutral-500">
+                          <span className="tabular-nums text-stone-500">
                             {rateEstimate.zoneLabel}
                           </span>
                         </div>
@@ -496,20 +496,20 @@ export default function HeroSection({
                                 onClick={() => setSelectedRateId(opt.id)}
                                 className={`text-left p-3 rounded-md border transition-colors cursor-pointer ${
                                   active
-                                    ? 'border-[#E31E24] bg-[#E31E24]/[0.04]'
-                                    : 'border-neutral-200 hover:border-neutral-300 bg-white'
+                                    ? 'border-[#C2410C] bg-[#FFF7ED]'
+                                    : 'border-orange-200 hover:border-orange-300 bg-white'
                                 }`}
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-bold text-[#111111]">
+                                  <span className="text-xs font-bold text-[#1C1917]">
                                     {opt.name}
                                   </span>
-                                  {active && <Check className="w-3.5 h-3.5 text-[#E31E24]" />}
+                                  {active && <Check className="w-3.5 h-3.5 text-[#C2410C]" />}
                                 </div>
-                                <div className="mt-1.5 font-mono text-lg font-bold text-[#111111] tabular-nums">
+                                <div className="mt-1.5 font-mono text-lg font-bold text-[#1C1917] tabular-nums">
                                   ₹{opt.priceInr}
                                 </div>
-                                <div className="text-[11px] text-neutral-500 mt-0.5">
+                                <div className="text-[11px] text-stone-500 mt-0.5">
                                   {opt.transitTime}
                                 </div>
                               </button>
@@ -528,7 +528,7 @@ export default function HeroSection({
                               estimatedPrice: chosenOption.priceInr,
                             })
                           }
-                          className="w-full h-10 px-4 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-semibold rounded-md transition-colors cursor-pointer"
+                          className="w-full h-10 px-4 bg-[#1C1917] hover:bg-[#292524] text-white text-xs font-semibold rounded-md transition-colors cursor-pointer"
                         >
                           Book {chosenOption.name} Pickup · ₹{chosenOption.priceInr}
                         </button>
