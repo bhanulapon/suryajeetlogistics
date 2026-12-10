@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
-import { SafeUserDTO, userRepository } from '../db';
+import { type SafeUserDTO, userRepository } from '../db';
 import type { UserRole } from '../models/User';
 
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
@@ -25,7 +25,7 @@ export interface AuthenticatedRequest extends Request {
 export const ADMIN_COOKIE_NAME = 'admin_token';
 export const USER_COOKIE_NAME = 'user_token';
 
-const TOKEN_MAX_AGE_MS = 2 * 60 * 60 * 1000; // 2 hours
+const TOKEN_MAX_AGE_SEC = 2 * 60 * 60; // 2 hours
 
 export function signAuthToken(user: SafeUserDTO): string {
   const payload: AuthTokenPayload = {
@@ -44,22 +44,13 @@ export function setSecureAuthCookie(
   cookieName: string,
   token: string
 ): void {
-  res.cookie(cookieName, token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'strict',
-    path: '/',
-    maxAge: TOKEN_MAX_AGE_MS,
-  });
+  const cookie = `${cookieName}=${encodeURIComponent(token)}; Path=/; Max-Age=${TOKEN_MAX_AGE_SEC}; HttpOnly; Secure; SameSite=None; Partitioned`;
+  res.append('Set-Cookie', cookie);
 }
 
 export function clearSecureAuthCookie(res: Response, cookieName: string): void {
-  res.clearCookie(cookieName, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'strict',
-    path: '/',
-  });
+  const cookie = `${cookieName}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None; Partitioned`;
+  res.append('Set-Cookie', cookie);
 }
 
 /**

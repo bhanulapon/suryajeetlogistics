@@ -28,6 +28,7 @@ export interface AuthUser {
 interface AuthStatus {
   storageMode: 'mongodb' | 'memory';
   inviteCodeConfigured: boolean;
+  hasAdmin: boolean;
   canBootstrapFirstAdmin: boolean;
 }
 
@@ -69,14 +70,24 @@ async function apiFetch<T>(
     headers.Authorization = `Bearer ${bearerToken}`;
   }
 
-  const response = await fetch(url, {
-    ...options,
-    credentials: 'include',
-    headers,
-  });
+  try {
+    const response = await fetch(url, {
+      ...options,
+      credentials: 'include',
+      headers,
+    });
 
-  const data = (await response.json().catch(() => ({}))) as T & { error?: string };
-  return { ok: response.ok, status: response.status, data };
+    const data = (await response.json().catch(() => ({}))) as T & { error?: string };
+    return { ok: response.ok, status: response.status, data };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      data: { error: 'Could not reach the authentication server. Please try again.' } as T & {
+        error?: string;
+      },
+    };
+  }
 }
 
 export default function AuthModals({
@@ -123,6 +134,9 @@ export default function AuthModals({
       apiFetch<AuthStatus>('/api/auth/status').then(({ ok, data }) => {
         if (ok) {
           setAuthStatus(data);
+          if (!data.hasAdmin) {
+            setTab(data.canBootstrapFirstAdmin ? 'bootstrap' : 'signup');
+          }
         }
       });
     }
@@ -273,6 +287,53 @@ export default function AuthModals({
     setPassword('');
     setInviteCode('');
     onClose();
+  };
+
+  const handleGoogleAdminSignIn = async () => {
+    setError('');
+    setSuccessNote('');
+    setSubmitting(true);
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const idToken = await result.user.getIdToken();
+      const { ok, data } = await apiFetch<{ user: AuthUser; sessionToken?: string }>(
+        '/api/admin/firebase-login',
+        {
+          method: 'POST',
+          body: JSON.stringify({ idToken }),
+        }
+      );
+
+      if (!ok) {
+        setError(data.error || 'Google admin verification failed.');
+        return;
+      }
+
+      onAdminAuthChange(data.user, data.sessionToken ?? null);
+      onClose();
+    } catch (err) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (code === 'auth/popup-closed-by-user') {
+        setError('Google sign-in popup was closed before completing sign-in.');
+      } else if (code === 'auth/operation-not-allowed') {
+        setError(
+          'Google Sign-In is not enabled yet in Firebase Console → Authentication → Sign-in method.'
+        );
+      } else if (code === 'auth/unauthorized-domain') {
+        setError(
+          'Add this domain in Firebase Console → Authentication → Settings → Authorized domains.'
+        );
+      } else if (code === 'auth/popup-blocked') {
+        setError('Sign-in popup was blocked by your browser. Please allow popups and try again.');
+      } else {
+        setError('Could not complete Google admin sign-in. Please try again.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleUserLogout = async () => {
@@ -705,6 +766,14 @@ export default function AuthModals({
                 </p>
               )}
 
+              {authStatus && !authStatus.hasAdmin && tab === 'signup' && authStatus.inviteCodeConfigured && (
+                <p className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed">
+                  {authStatus.storageMode === 'memory'
+                    ? 'No admin account is registered in the current preview session yet. Create your admin account below with your Admin Invite Code, or use Google Admin Sign-In.'
+                    : 'No admin account exists yet. Create your first admin account below with your Admin Invite Code, or use Google Admin Sign-In.'}
+                </p>
+              )}
+
               {tab === 'signup' && authStatus && !authStatus.inviteCodeConfigured && (
                 <p className="p-3 bg-[#F7F7F7] border border-neutral-200 rounded-md text-xs text-neutral-700 leading-relaxed">
                   Configure <span className="font-mono">ADMIN_INVITE_CODE</span> in server Secrets
@@ -804,9 +873,42 @@ export default function AuthModals({
 
                 <p className="text-[11px] text-neutral-500 leading-relaxed">
                   Protected by IP brute-force lockout (5 failed attempts / 15 min) and HTTP-only
-                  Secure SameSite=Strict JWT cookies.
+                  Secure JWT cookies.
                 </p>
               </form>
+
+              <div className="relative flex items-center py-0.5">
+                <div className="flex-grow border-t border-neutral-200" />
+                <span className="px-3 text-[11px] font-medium text-neutral-400">or</span>
+                <div className="flex-grow border-t border-neutral-200" />
+              </div>
+
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleGoogleAdminSignIn}
+                className="w-full h-11 bg-white hover:bg-neutral-50 disabled:opacity-60 text-[#111111] border border-neutral-300 font-display font-bold text-sm rounded-md inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+                  />
+                </svg>
+                <span>Sign In with Google (Admin)</span>
+              </button>
             </div>
           )}
         </div>
