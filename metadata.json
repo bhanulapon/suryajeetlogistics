@@ -1,0 +1,6 @@
+{
+  "name": "Suryajeet Delivery",
+  "description": "Fast, reliable, and fully integrated parcel delivery, warehousing, and enterprise freight logistics by Suryajeet Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
