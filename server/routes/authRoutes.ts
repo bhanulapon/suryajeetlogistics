@@ -23,8 +23,6 @@ router.use(verifyMutationOrigin);
 const FIREBASE_PROJECT_ID = 'suryajeetlogistics';
 const FIREBASE_CERTS_URL =
   'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
-const DEFAULT_ADMIN_OWNER_EMAIL = 'chaturvedi.akash21@gmail.com';
-
 let cachedFirebaseCerts: Record<string, string> | null = null;
 let cachedFirebaseCertsExpiresAt = 0;
 
@@ -99,7 +97,8 @@ async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseI
 }
 
 function getConfiguredOwnerEmails(): Set<string> {
-  const raw = process.env.ADMIN_OWNER_EMAIL || DEFAULT_ADMIN_OWNER_EMAIL;
+  // Owner emails come only from the environment; no hardcoded fallback.
+  const raw = process.env.ADMIN_OWNER_EMAIL || '';
   return new Set(
     raw
       .split(',')
